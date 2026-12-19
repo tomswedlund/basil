@@ -36,6 +36,7 @@ public class CopilotService : ICopilotService
 {
     private readonly CopilotClient _client;
     private readonly IConsoleService _console;
+    private readonly IGitHubAuthService _gitHubAuth;
     public CopilotClient Client => _client;
     private readonly Dictionary<string, CopilotSession> _sessions = new();
     private readonly Dictionary<string, string> _sessionModels = new();
@@ -50,6 +51,7 @@ public class CopilotService : ICopilotService
         };
         _client = new CopilotClient(options);
         _console = new ConsoleService();
+        _gitHubAuth = new GitHubAuthService();
     }
 
     public CopilotService(CopilotClient client, IConsoleService consoleService)
@@ -154,7 +156,7 @@ public class CopilotService : ICopilotService
             Model = $"{providerName}/{modelId}",
             SessionId = sessionId,
             WorkingDirectory = "/workspace/Basil",
-            GitHub = new SessionGitHubOptions { Capi = new CapiSessionOptions { Enabled = false } },
+            GitHub = new SessionGitHubOptions { Capi = new CapiSessionOptions { Enabled = false }, Token = _gitHubAuth?.GetStoredToken() },
             Inference = BuildInferenceOptions(providerName, modelId, wireModel)
         });
         lock (_sessions)
