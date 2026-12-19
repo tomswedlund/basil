@@ -6,6 +6,7 @@ builder.Services.AddControllers();
 builder.Services.AddSingleton<ICopilotService, CopilotService>();
 builder.Services.AddSingleton<IProviderService, ProviderService>(sp => new ProviderService(sp.GetRequiredService<ICopilotService>().Client));
 builder.Services.AddSingleton<IConsoleService, ConsoleService>();
+builder.Services.AddSingleton<IGitHubAuthService, GitHubAuthService>();
 builder.Services.AddHostedService<CopilotHealthService>();
 
 var app = builder.Build();
